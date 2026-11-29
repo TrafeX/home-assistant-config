@@ -71,7 +71,6 @@
       entity_id:
         - light.woonkamer_christmas_tv
         - light.achtertuin_vlinder
-        - light.small_bulbs
       state: "on"
       match: any
     # Same idea as the living lights: sitting still in front of the TV or a
@@ -99,7 +98,6 @@
         entity_id:
           - light.woonkamer_christmas_tv
           - light.achtertuin_vlinder
-          - light.small_bulbs
 
 - id: turn_christmas_lights_off_leaving_sleeping
   alias: "Turn christmas lights off when leaving or sleeping"

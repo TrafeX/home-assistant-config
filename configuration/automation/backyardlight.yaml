@@ -45,9 +45,7 @@
   action:
     - action: light.turn_off
       data:
-        entity_id:
-          - light.tuin_spots
-          - light.small_bulbs
+        entity_id: light.tuin_spots
 
 - id: turn_on_backyard_spot_person_detected
   alias: "Turn on backyard spot when person detected"
