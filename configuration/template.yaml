@@ -220,11 +220,11 @@
       unit_of_measurement: "g/m³"
       state_class: measurement
       state: >
-        {% set t = states('sensor.hallway_1st_temperature') | float(0) %}
+        {% set t = states('sensor.rookmelder_1ste_temperature') | float(0) %}
         {% set rh = states('sensor.hallway_1st_humidity') | float(0) %}
         {{ (6.112 * e ** (17.67 * t / (t + 243.5)) * rh * 2.1674 / (273.15 + t)) | round(1) }}
       availability: >
-        {{ has_value('sensor.hallway_1st_temperature')
+        {{ has_value('sensor.rookmelder_1ste_temperature')
            and has_value('sensor.hallway_1st_humidity') }}
     - name: "Bedroom Jens Absolute Humidity"
       unique_id: bedroom_jens_absolute_humidity
@@ -259,11 +259,11 @@
       unit_of_measurement: "g/m³"
       state_class: measurement
       state: >
-        {% set t = states('sensor.hallway_2nd_temperature') | float(0) %}
+        {% set t = states('sensor.gang_2de_rookmelder_gang_2de_temperature') | float(0) %}
         {% set rh = states('sensor.hallway_2nd_humidity') | float(0) %}
         {{ (6.112 * e ** (17.67 * t / (t + 243.5)) * rh * 2.1674 / (273.15 + t)) | round(1) }}
       availability: >
-        {{ has_value('sensor.hallway_2nd_temperature')
+        {{ has_value('sensor.gang_2de_rookmelder_gang_2de_temperature')
            and has_value('sensor.hallway_2nd_humidity') }}
     - name: "Tygo Absolute Humidity"
       unique_id: tygo_absolute_humidity

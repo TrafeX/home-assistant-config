@@ -673,13 +673,13 @@ views:
               - name: Woonkamer
                 entity: sensor.living_temperature
               - name: Gang 1ste
-                entity: sensor.hallway_1st_temperature
+                entity: sensor.rookmelder_1ste_temperature
               - name: Slaapkamer Jens
                 entity: sensor.bedroom_jens_temperature
               - name: Slaapkamer
                 entity: sensor.masterbedroom_temperature
               - name: Gang 2de
-                entity: sensor.hallway_2nd_temperature
+                entity: sensor.gang_2de_rookmelder_gang_2de_temperature
               - name: Slaapkamer Tygo
                 entity: sensor.tygo_temperature
               - name: Werkkamer klein
