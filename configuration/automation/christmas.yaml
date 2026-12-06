@@ -13,7 +13,10 @@
   action:
     - action: light.turn_on
       target:
-        entity_id: light.woonkamer_christmas_tv
+        entity_id:
+          - light.woonkamer_christmas_tv
+          - light.woonkamer_kerstboom
+          - light.keuken_kerstlicht_keuken
     # The garden light is pointless in daylight; it follows outside_dark.
     - if:
         - condition: state
@@ -70,6 +73,8 @@
     - condition: state
       entity_id:
         - light.woonkamer_christmas_tv
+        - light.woonkamer_kerstboom
+        - light.keuken_kerstlicht_keuken
         - light.achtertuin_vlinder
       state: "on"
       match: any
@@ -97,6 +102,8 @@
       target:
         entity_id:
           - light.woonkamer_christmas_tv
+          - light.woonkamer_kerstboom
+          - light.keuken_kerstlicht_keuken
           - light.achtertuin_vlinder
 
 - id: turn_christmas_lights_off_leaving_sleeping
@@ -112,5 +119,7 @@
       target:
         entity_id:
           - light.woonkamer_christmas_tv
+          - light.woonkamer_kerstboom
+          - light.keuken_kerstlicht_keuken
           - light.achtertuin_vlinder
           - light.small_bulbs
