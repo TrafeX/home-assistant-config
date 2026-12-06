@@ -1,9 +1,13 @@
 - id: turn_christmas_lights_on_motion
-  alias: "Turn christmas lights on when there is motion in the living room"
+  alias: "Turn christmas lights on when there is motion in the living room or when coming home"
   trigger:
     - trigger: state
       entity_id: binary_sensor.living_motion_detection
       to: "on"
+    - trigger: state
+      entity_id: input_select.home_mode
+      from: away
+      to: home
   condition:
     # Motion while sleeping (a night-time walk to the kitchen) or from the
     # vacuum while away should not light up the tree.
