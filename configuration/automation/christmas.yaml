@@ -8,12 +8,34 @@
       entity_id: input_select.home_mode
       from: away
       to: home
+    # Someone up early is already in the living room when the night ends.
+    # Their motion fired while it was still night, and the sensor stays "on"
+    # while they move around, so no new motion trigger follows.
+    - trigger: state
+      id: night_ends
+      entity_id: input_select.home_mode
+      from: night
+      to: home
   condition:
     # Motion while sleeping (a night-time walk to the kitchen) or from the
     # vacuum while away should not light up the tree.
     - condition: state
       entity_id: input_select.home_mode
       state: home
+    # Ending the night from upstairs should not light up an empty living
+    # room: only when there is, or just was, motion there.
+    - alias: Someone is in the living room when the night ends
+      condition: or
+      conditions:
+        - condition: not
+          conditions:
+            - condition: trigger
+              id: night_ends
+        - condition: template
+          value_template: >
+            {{ is_state('binary_sensor.living_motion_detection', 'on')
+               or now() - states.binary_sensor.living_motion_detection.last_changed
+                  < timedelta(minutes=15) }}
   action:
     - action: light.turn_on
       target:
