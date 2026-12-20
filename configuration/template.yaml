@@ -34,10 +34,10 @@
 - binary_sensor:
     - name: Wash dryer running
       default_entity_id: binary_sensor.wash_dryer_running
-      state: "{{ states('select.wasdroger') == 'run' }}"
+      state: "{{ is_state('sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_machine_state', 'active') }}"
     - name: Washing machine running
       default_entity_id: binary_sensor.washing_machine_running
-      state: "{{ states('select.wasmachine') == 'run' }}"
+      state: "{{ is_state('sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_machine_state', 'active') }}"
     - name: Wash dryer
       delay_on: 0:01:00
       delay_off: 0:03:00

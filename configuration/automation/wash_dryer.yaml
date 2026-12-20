@@ -2,12 +2,12 @@
   id: enable_solar_wash_dryer_remote_control
   trigger:
     - trigger: state
-      entity_id: binary_sensor.wasdroger_remote_control
+      entity_id: binary_sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_smart_control
       to: "on"
   condition:
     - condition: state
-      entity_id: sensor.wasdroger_machine_state
-      state: "stop"
+      entity_id: sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_machine_state
+      state: "idle"
   action:
     - action: input_boolean.turn_on
       target:
@@ -30,14 +30,12 @@
       entity_id: input_boolean.solar_wash_dryer_ready
       state: "on"
     - condition: state
-      entity_id: sensor.wasdroger_machine_state
-      state: "stop"
+      entity_id: sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_machine_state
+      state: "idle"
   action:
-    - action: select.select_option
+    - action: button.press
       target:
-        entity_id: select.wasdroger
-      data:
-        option: "run"
+        entity_id: button.cv_kast_samsung_dryer_da_wm_tp1_21_common_start
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.solar_wash_dryer_ready
@@ -71,9 +69,9 @@
   id: store_wash_dryer_start_time_energy
   trigger:
     - trigger: state
-      entity_id: sensor.wasdroger_machine_state
-      to: "run"
-      from: "stop"
+      entity_id: sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_machine_state
+      to: "active"
+      from: "idle"
   action:
     - action: input_datetime.set_datetime
       entity_id: input_datetime.wash_dryer_start
@@ -92,10 +90,8 @@
   id: notify_wash_dryer_finished
   trigger:
     - trigger: state
-      entity_id: sensor.wasdroger_job_state
-      to: "finished"
-      for:
-        minutes: 3
+      entity_id: sensor.cv_kast_samsung_dryer_da_wm_tp1_21_common_progress
+      to: "finish"
   action:
     - variables:
         start_time: "{{ states('input_datetime.wash_dryer_start') }}"

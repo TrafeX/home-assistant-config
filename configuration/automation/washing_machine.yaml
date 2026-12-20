@@ -2,12 +2,12 @@
   alias: "Enable solar washing machine when remote control enabled"
   trigger:
     - trigger: state
-      entity_id: binary_sensor.wasmachine_remote_control
+      entity_id: binary_sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_smart_control
       to: "on"
   condition:
     - condition: state
-      entity_id: sensor.wasmachine_machine_state
-      state: "stop"
+      entity_id: sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_machine_state
+      state: "idle"
   action:
     - action: input_boolean.turn_on
       target:
@@ -30,14 +30,12 @@
       entity_id: input_boolean.solar_washing_machine_ready
       state: "on"
     - condition: state
-      entity_id: sensor.wasmachine_machine_state
-      state: "stop"
+      entity_id: sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_machine_state
+      state: "idle"
   action:
-    - action: select.select_option
+    - action: button.press
       target:
-        entity_id: select.wasmachine
-      data:
-        option: "run"
+        entity_id: button.cv_kast_samsung_washer_da_wm_tp1_21_common_start
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.solar_washing_machine_ready
@@ -71,9 +69,9 @@
   alias: "Store washing machine start time and energy"
   trigger:
     - trigger: state
-      entity_id: sensor.wasmachine_machine_state
-      to: "run"
-      from: "stop"
+      entity_id: sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_machine_state
+      to: "active"
+      from: "idle"
   action:
     - action: input_datetime.set_datetime
       entity_id: input_datetime.washing_machine_start
@@ -92,9 +90,9 @@
   alias: "Notify when the washing machine is finished"
   trigger:
     - trigger: state
-      entity_id: sensor.wasmachine_machine_state
-      to: "stop"
-      from: "run"
+      entity_id: sensor.cv_kast_samsung_washer_da_wm_tp1_21_common_machine_state
+      to: "idle"
+      from: "active"
       for:
         minutes: 3
   action:
